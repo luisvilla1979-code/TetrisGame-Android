@@ -108,7 +108,7 @@ dependencies {
     // Testing
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.11.1")
-    testImplementation("org.robolectric:nativeruntime-dist-compat:1.0.4")
+    testImplementation("org.robolectric:nativeruntime-dist-compat:1.0.19")
     testImplementation("androidx.test:core:1.5.0")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
     testImplementation(platform("androidx.compose:compose-bom:2023.10.01"))
