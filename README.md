@@ -1,105 +1,75 @@
 # Tetris Android
 
-Un juego Tetris moderno para Android con sistema SRS, 7-bag randomization y diseño Material You.
+**Tetris for Android** — a classic Tetris implementation built with **Kotlin** and
+**Jetpack Compose**, featuring a deterministic game engine, the full **Super Rotation
+System (SRS)**, a **7-bag randomizer** and **25 levels** across five phases.
 
-## Características
+> **Status:** RC7 (Release Candidate 7) — playable and stable, in active development.
+> No public release (APK) yet.
 
-- Sistema SRS (Super Rotation System) completo
-- 7-bag randomization para piezas equitativas
-- 25 niveles en 5 fases con patrones de dificultad progresiva
-- Sistema de starter blocks por fase
-- Previsualizaciones NEXT y HOLD
-- Mecánica HOLD con doble uso
-- Ghost piece (pieza fantasma) para guía de caída
-- Sistema de celebraciones de nivel
-- Contabilidad de vueltas
-- Marcador TOP 10 con persistencia (DataStore)
-- Ajustes de dificultad (Fácil/Normal/Difícil)
-- Selector de nivel inicial
-- Función CONTINUAR
-- Pantalla de victoria con animaciones
-- Efectos de sonido y vibración
-- Diseño Material You responsive
-- Soporte para rotación de dispositivo
-- Optimización de rendimiento (sin asignaciones por frame)
+## Features
 
-## Requisitos
+Every feature below is implemented and verifiable in the codebase:
 
-- Android API 24+ (Android 7.0+)
-- Android Studio Giraffe o superior
-- JDK 17
+- **Super Rotation System (SRS)** — full rotation with wall kicks for all 7 tetrominoes.
+- **7-bag randomizer** — deterministic, reproducible piece sequence.
+- **25 levels in 5 phases** — 10 lines per level, gravity increases with each level.
+- **Starter blocks** — pre-placed formations at each phase boundary (levels 5, 10, 15, 20, 25), auto-validated for playability.
+- **Hold** — one swap per drop.
+- **NEXT and HOLD previews**.
+- **Continue** — spend arcade credits (Easy 3 / Normal 2 / Hard 1) to resume a run after game over.
+- **Loops** — past level 25 the run continues into a new loop at +5% speed.
+- **Difficulty** — Easy / Normal / Hard (affects gravity and continue credits).
+- **Starting level** — 1, 5, 10, 15, 20 or 25.
+- **Top 10 scoreboard** — persisted locally with DataStore, with player initials.
+- **Settings** — music, sound effects, vibration and touch repeat speed.
+- **Level celebration animations** and an animated record screen.
+- **Synthesized audio** and vibration — no external audio assets.
+- **Material 3** UI, responsive and rotation-aware.
+- **Zero per-frame allocations** — enforced by allocation unit tests.
 
-## Compilación
+## Tech stack
+
+- **Kotlin 1.9** · **Jetpack Compose** (Material 3)
+- **DataStore**, **kotlinx-serialization**, **coroutines**
+- Pure game engine under `core/game/`, independent of the UI (JVM-testable)
+- Tests: **JUnit 4** + **Robolectric**
+
+## Requirements
+
+- **Android 8.0+** (API 26)
+- **JDK 17**
+
+## Build & test
 
 ```bash
-./gradlew assembleDebug    # Debug APK (15 MB, con instrumentación)
-./gradlew assembleRelease  # Release APK (2.3 MB, minificado con R8)
+./gradlew assembleDebug   # build a debug APK
+./gradlew test            # run the unit test suite (JUnit 4 + Robolectric)
 ```
 
-## Ejecución
+> Note: the release build type enables R8 minification but is currently signed with
+> a debug key — no production signing is configured yet.
 
-- **Debug:** Conectar dispositivo/emulador y ejecutar `./gradlew installDebug`
-- **Release:** Instalar APK generado en `app/build/outputs/apk/release/`
-
-## Tests
-
-```bash
-./gradlew test             # Unit tests (100+ tests JUnit + Robolectric)
-./gradlew connectedAndroidTest  # Instrumentation tests (requiere dispositivo/emulador)
-```
-
-## Estructura del proyecto
+## Project structure
 
 ```
-app/
-  src/main/kotlin/com/tetris/game/
-    MainActivity.kt
-    TetrisGame.kt
-    TetrisViewModel.kt
-    ui/
-      components/
-        BoardComponents.kt
-        GameScreen.kt
-        MainMenuScreen.kt
-        SettingsScreen.kt
-        VictoryOverlay.kt
-  src/test/kotlin/          # Unit tests (100+ tests)
-  src/androidTest/kotlin/   # Instrumentation tests
+app/src/main/kotlin/com/tetris/game/
+  core/
+    game/    # GameEngine, Board, LevelSystem, SRSSystem, BagRandomizer, StarterBlocks, GarbageSystem
+    audio/   # AudioSynth — synthesized sound effects
+  data/
+    highscores/   # HighScoreManager (DataStore)
+    preferences/  # SettingsManager (DataStore)
+  ui/
+    screens/      # GameScreen, MainMenuScreen, RecordsScreen, SettingsScreen, InitialsScreen
+    components/   # ArcadeButton, BoardComponents, RetroDancer, NeonLogo, AutoFitText
+    theme/        # Theme (Material 3)
+    viewmodel/    # TetrisViewModel
+  util/           # CrashReporter
+  MainActivity.kt
+app/src/test/      # unit tests
 ```
 
-## Motor de juego
+## License
 
-- `core/game/` — Motor de juego (gravedad, colisiones, líneas, rotación)
-- `StarterBlocks.kt` — Generación de bloques precolocados por fase
-- `LevelSystem.kt` — Sistema de niveles y dificultad
-- `SRSSystem.kt` — Super Rotation System con wall kicks
-- `AudioSynth.kt` — Síntesis de sonido y vibración
-
-## Configuración local
-
-**Importante:** `local.properties` NO debe versionarse en Git. Contiene rutas locales del SDK que son específicas de cada máquina desarrollador.
-
-El archivo `.gitignore` excluye automáticamente:
-- `local.properties`
-- `gradle-local.properties`
-- `.gradle/`
-- `build/`
-
-## Licencia
-
-Este proyecto está licenciado bajo MIT License (ver archivo LICENSE).
-
-## Historial de versiones
-
-- [CHANGELOG_RC7.md](CHANGELOG_RC7.md) — Versión actual estable
-- [CHANGELOG_RC6.md](CHANGELOG_RC6.md)
-- [CHANGELOG_RC5.md](CHANGELOG_RC5.md)
-- [CHANGELOG_RC4.md](CHANGELOG_RC4.md)
-- [CHANGELOG_RC3.md](CHANGELOG_RC3.md)
-- [CHANGELOG_RC2.md](CHANGELOG_RC2.md)
-- [CHANGELOG_RC1.md](CHANGELOG_RC1.md)
-- [CHANGELOG_HISTORICO.md](CHANGELOG_HISTORICO.md) — Historial completo
-
-## Contribuyendo
-
-Los bugs y feature requests pueden crearse como issues en GitHub.
+[MIT](LICENSE)
