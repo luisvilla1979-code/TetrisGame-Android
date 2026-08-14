@@ -1,0 +1,19 @@
+# Gradle build script for TetrisGame
+# To use: Open in Android Studio > File > Open > Select TetrisGame folder
+
+project {
+    buildDir = file('build')
+    afterEvaluate {
+        println("Project TetrisGame configuration complete")
+        println("Gradle version: ${gradle.gradleVersion}")
+    }
+}
+
+tasks.register("setupProject") {
+    description = "Setup project for Android Studio"
+    doLast {
+        println("✓ Project setup complete!")
+        println("📁 Project location: ${projectDir}")
+        println("🎮 Ready to build with Android Studio")
+    }
+}

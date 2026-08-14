@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local properties
+local.properties
+gradle-local.properties
+gradle.properties
+
+# Android
+app/build/
+**/app/build/
+
+# APKs y AABs
+*.apk
+*.aab
+
+# Distribution
+dist/
+
+# Logs
+*.log
+build_log.txt
+lint_log.txt
+test_log.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+
+# Proguard
+proguard-rules.pro
